@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opening Player for Dancers on Google Play…</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #110f0e;
+      color: #f6f2ec;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    a {
+      color: #f59e0b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    (function () {
+      var web = 'https://play.google.com/store/apps/details?id=com.arifmeric.playerfordancers';
+      var intent = 'intent://details?id=com.arifmeric.playerfordancers#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+      if (/Android/i.test(navigator.userAgent || '')) {
+        window.location.replace(intent);
+        setTimeout(function () {
+          if (!document.hidden) {
+            window.location.replace(web);
+          }
+        }, 900);
+      } else {
+        window.location.replace(web);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to Google Play… <br /><br /><a id="manual-play-link" href="https://play.google.com/store/apps/details?id=com.arifmeric.playerfordancers">Tap here if Google Play does not open automatically</a></p>
+</body>
+</html>
